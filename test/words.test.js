@@ -32,4 +32,8 @@ describe('words', () => {
   test('returns an empty array when the custom pattern does not match', () => {
     expect(words('honey', /[0-9]+/g)).toEqual([])
   })
+
+  test('throws a TypeError for a value that is not a string', () => {
+    expect(() => words(123)).toThrow(TypeError)
+  })
 })

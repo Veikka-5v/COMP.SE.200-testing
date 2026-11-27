@@ -23,6 +23,9 @@ describe('toNumber', () => {
     test('returns NaN for a number followed by a currency sign', () => {
       expect(toNumber('5.90 €')).toBeNaN()
     })
+    test('return infinity for "Infinity" string', () => {
+      expect(toNumber('Infinity')).toBe(Infinity)
+    })
   })
 
   describe('null, undefined and booleans', () => {
@@ -38,4 +41,14 @@ describe('toNumber', () => {
     })
   })
 
-})
+  describe('unusual inputs (no errors expected)', () => {
+    test('returns NaN for a symbol instead of throwing', () => {
+      expect(() => toNumber(Symbol('a'))).not.toThrow()
+      expect(toNumber(Symbol('a'))).toBeNaN()
+    })
+    test('returns NaN for a function', () => {
+      expect(toNumber(() => 1)).toBeNaN()
+    })
+  })
+  
+  })

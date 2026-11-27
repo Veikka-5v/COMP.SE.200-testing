@@ -16,4 +16,17 @@ describe('reduce', () => {
   test('returns the initial value for an empty array', () => {
     expect(reduce([], (sum, n) => sum + n, 0)).toBe(0)
   })
+
+    test('throws a TypeError when the iteratee is missing', () => {
+    expect(() => reduce([1, 2])).toThrow(TypeError)
+  })
+
+  test('throws a TypeError when the iteratee is not a function', () => {
+    expect(() => reduce([1, 2], 'sum', 0)).toThrow(TypeError)
+  })
+
+  test('passes on an error thrown by the iteratee', () => {
+    const iteratee = () => { throw new Error('invalid price') }
+    expect(() => reduce([1, 2], iteratee, 0)).toThrow('invalid price')
+  })
 })
