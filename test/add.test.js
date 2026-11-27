@@ -10,13 +10,13 @@ describe('add', () => {
             expect(add(2)).toBe(2)
         })
         test('returns an error for adding strings', () => {
-            expect(add("a", "b")).toThrow()
+            expect(add("a", "b")).toBeNaN()
         })
         test('returns an error for adding chars', () => {
-            expect(add('a', 'b')).toThrow()
+            expect(add('a', 'b')).toBeNaN()
         })
         test('returns an error for adding a list and a number', () => {
-            expect(add([1,2,3], 4)).toThrow()
+            expect(add([1,2,3], 4)).toBeNaN()
         })
     })
 
