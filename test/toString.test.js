@@ -67,4 +67,12 @@ describe('toString', () => {
       expect(toString(false)).toBe('false')
     })
   })
+
+  describe('symbols', () => {
+    test('converts a symbol to a string', () => {
+      const sym = Symbol('test')
+      expect(toString(sym)).toBe(sym.toString())
+    })
+  })
+  
 })

@@ -59,4 +59,42 @@ describe('isEmpty', () => {
         })
     })
 
+    describe('sets', () => {
+        test('returns true for an empty set', () => {
+            expect(isEmpty(new Set())).toBe(true)
+        })
+        test('returns false for a non-empty set', () => {
+            expect(isEmpty(new Set([1, 2, 3]))).toBe(false)
+        })
+    })
+
+    describe('other array-like values', () => {
+        test('returns true for an empty arguments object', () => {
+            const args = (function() { return arguments; })()
+            expect(isEmpty(args)).toBe(true)
+        })
+        test('returns false for a non-empty typed array', () => {
+            expect(isEmpty(new Uint8Array([1, 2, 3]))).toBe(false)
+        })
+        test('returns false for a non-empty array-like object with splice', () => {
+            expect(isEmpty({ length: 1, 0: 'a', splice: () => {} })).toBe(false)
+        })
+    })
+
+    describe('objects', () => {
+        test('returns true for an empty object', () => {
+            expect(isEmpty({})).toBe(true)
+        })
+        test('returns false for an object with properties', () => {
+            expect(isEmpty({ a: 1 })).toBe(false)
+        })
+        test('returns true for an empty prototype object', () => {
+            function Product() {}
+            expect(isEmpty(Product.prototype)).toBe(true)
+        })
+        test('ignores inherited properties', () => {
+            expect(isEmpty(Object.create({ a: 1 }))).toBe(true)
+        })
+    })
+
 })
