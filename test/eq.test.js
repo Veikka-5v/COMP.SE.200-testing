@@ -70,8 +70,8 @@ describe('eq', () => {
     })
 
     describe('maps', () => {
-        map1 = new Map()
-        map2 = new Map()
+        let map1 = new Map()
+        let map2 = new Map()
         test('returns true for an empty map', () => {
             expect(eq(map1, map1)).toBe(true)
         })
