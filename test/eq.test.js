@@ -12,8 +12,8 @@ describe('eq', () => {
     })
 
     describe('arrays', () => {
-        arr1 = []
-        arr2 = []
+        const arr1 = []
+        const arr2 = []
         test('returns true for same array', () => {
             expect(eq(arr1, arr1)).toBe(true)
         })
